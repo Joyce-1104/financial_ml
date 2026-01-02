@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ data.company_name }} Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .card-pro { background: #3dd2af; color: white; border-radius: 20px; padding: 20px; }
+        .card-con { background: #ff4f7b; color: white; border-radius: 20px; padding: 20px; }
+        .box { border-radius: 12px; padding: 15px; border: 1px solid #ddd; }
+    </style>
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+    <h2 class="text-primary">{{ data.company_name }} — Financial Analysis</h2>
+    <small class="text-muted">Generated Using ML</small>
+
+    <!-- PROS & CONS -->
+    <h3 class="mt-5 mb-3 text-primary">Pros and Cons</h3>
+    <small class="text-muted">Generated Using Machine Learning</small>
+
+    <div class="row mt-3">
+        <!-- PROS -->
+        <div class="col-md-6">
+            <div class="card-pro">
+                <h5>Pros</h5>
+                {% if data.pros %}
+                    {% for p in data.pros %}
+                        <p>{{ p }}</p>
+                    {% endfor %}
+                {% else %}
+                    <p>No pros detected.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- CONS -->
+        <div class="col-md-6">
+            <div class="card-con">
+                <h5>Cons</h5>
+                {% if data.cons %}
+                    {% for c in data.cons %}
+                        <p>{{ c }}</p>
+                    {% endfor %}
+                {% else %}
+                    <p>No cons detected.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

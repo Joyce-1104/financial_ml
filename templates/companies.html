@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="section-box">
+    <h3 class="mb-3">Companies with ML Analysis</h3>
+    {% if companies %}
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Company ID</th>
+                    <th>Company Name</th>
+                    <th>View</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for c in companies %}
+                <tr>
+                    <td>{{ c.company_id }}</td>
+                    <td>{{ c.company_name or c.company_id }}</td>
+                    <td>
+                        <a class="btn btn-sm btn-primary"
+                           href="{{ url_for('company_page', company_id=c.company_id) }}">
+                            View Analysis
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No analysis records found in table <code>ml</code>.</p>
+    {% endif %}
+</div>
+{% endblock %}
